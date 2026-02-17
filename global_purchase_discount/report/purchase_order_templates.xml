@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_purchaseorder_document_inherit" inherit_id="purchase.report_purchaseorder_document">
+        <xpath expr="//div[@id='total']" position="attributes">
+            <attribute name="t-if">o.total_discount_amount == 0</attribute>
+        </xpath>
+
+        <xpath expr="//div[@id='total']" position="after">
+            <div t-if="o.total_discount_amount != 0" class="row justify-content-end" name="discounted_total_section">
+                <div class="col-4">
+                    <table class="table table-sm table-borderless">
+                        <tr>
+                            <td name="td_total_amount_untaxed_label"><strong>Untaxed Amount</strong></td>
+                            <td name="td_total_amount_untaxed" class="text-end">
+                                <span t-field="o.total_amount_untaxed"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td name="td_total_discount_label"><strong>Discount</strong></td>
+                            <td name="td_total_discount_amount" class="text-end">
+                                <span t-field="o.total_discount_amount_display"/>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td name="td_amount_untaxed_label"><strong>Discounted Amount</strong></td>
+                            <td name="td_amount_untaxed" class="text-end">
+                                <span t-field="o.amount_untaxed"/>
+                            </td>
+                        </tr>
+                        <t t-if="o.tax_totals and 'subtotals' in o.tax_totals">
+                            <t t-foreach="o.tax_totals['subtotals']" t-as="subtotal">
+                                <t t-foreach="subtotal['tax_groups']" t-as="tax_group">
+                                    <tr style="">
+                                        <td name="td_tax_group_label">
+                                            <span t-esc="tax_group['group_name']"/>
+                                        </td>
+                                        <td name="td_tax_group_amount" class="text-end">
+                                            <span t-out="tax_group['tax_amount_currency']"
+                                                t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                        </t>
+                        <tr class="o_total">
+                            <td name="td_amount_total_label"><strong>Total</strong></td>
+                            <td name="td_amount_total" class="text-end">
+                                <span t-field="o.amount_total"/>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

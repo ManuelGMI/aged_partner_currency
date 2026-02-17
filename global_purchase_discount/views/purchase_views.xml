@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+     <record id="purchase_order_view_form_inherit" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='reminder']" position="after">
+                <field name="global_discount"/>
+            </xpath>
+
+            <xpath expr="//field[@name='tax_totals']" position="attributes">
+                <attribute name="invisible">total_discount_amount != 0</attribute>
+            </xpath>
+
+            <xpath expr="//field[@name='tax_totals']" position="after">
+                <field name="total_amount_untaxed" widget="monetary" options="{'currency_field': 'currency_id'}" invisible="total_discount_amount == 0" style="font-weight: bold;"/>
+                <field name="total_discount_amount_display" widget="monetary" options="{'currency_field': 'currency_id'}" invisible="total_discount_amount == 0" style="font-weight: bold;"/>
+                <field name="discount_tax_totals" widget="account-tax-totals-field" nolabel="1" colspan="2" invisible="total_discount_amount == 0"/>
+            </xpath>
+        </field>
+     </record>
+</odoo>

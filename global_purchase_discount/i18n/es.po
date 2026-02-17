@@ -1,0 +1,71 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* global_purchase_discount
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-02-13 09:29+0000\n"
+"PO-Revision-Date: 2026-02-13 09:29+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: global_purchase_discount
+#: model_terms:ir.ui.view,arch_db:global_purchase_discount.report_purchaseorder_document_inherit
+msgid "<strong>Discount</strong>"
+msgstr "<strong>Descuento</strong>"
+
+#. module: global_purchase_discount
+#: model_terms:ir.ui.view,arch_db:global_purchase_discount.report_purchaseorder_document_inherit
+msgid "<strong>Discounted Amount</strong>"
+msgstr "<strong>Importe con descuento</strong>"
+
+#. module: global_purchase_discount
+#: model_terms:ir.ui.view,arch_db:global_purchase_discount.report_purchaseorder_document_inherit
+msgid "<strong>Total</strong>"
+msgstr "<strong>Total</strong>"
+
+#. module: global_purchase_discount
+#: model_terms:ir.ui.view,arch_db:global_purchase_discount.report_purchaseorder_document_inherit
+msgid "<strong>Untaxed Amount</strong>"
+msgstr "<strong>Importe sin impuestos</strong>"
+
+#. module: global_purchase_discount
+#: model:ir.model.fields,field_description:global_purchase_discount.field_purchase_order__total_discount_amount
+#: model:ir.model.fields,field_description:global_purchase_discount.field_purchase_order__total_discount_amount_display
+msgid "Discount"
+msgstr "Descuento"
+
+#. module: global_purchase_discount
+#: model:ir.model.fields,field_description:global_purchase_discount.field_purchase_order__discount_tax_totals
+msgid "Discount Tax Totals"
+msgstr "Totales de impuestos con descuento"
+
+#. module: global_purchase_discount
+#. odoo-python
+#: code:addons/global_purchase_discount/models/purchase_order.py:0
+msgid "Discounted Amount"
+msgstr "Importe con descuento"
+
+#. module: global_purchase_discount
+#: model:ir.model.fields,field_description:global_purchase_discount.field_purchase_order__global_discount
+msgid "Global Discount (%)"
+msgstr "Descuento global (%)"
+
+#. module: global_purchase_discount
+#: model:ir.model,name:global_purchase_discount.model_purchase_order
+msgid "Purchase Order"
+msgstr "Pedido de compra"
+
+#. module: global_purchase_discount
+#. odoo-python
+#: code:addons/global_purchase_discount/models/purchase_order.py:0
+#: model:ir.model.fields,field_description:global_purchase_discount.field_purchase_order__total_amount_untaxed
+msgid "Untaxed Amount"
+msgstr "Importe sin impuestos"
+

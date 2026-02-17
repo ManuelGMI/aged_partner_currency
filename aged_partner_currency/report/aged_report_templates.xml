@@ -1,0 +1,70 @@
+<odoo>
+    <template id="aged_partner_info">
+        <div class="mb-3">
+            <strong>
+                <span t-field="partner.name"/>
+            </strong>
+            <div t-field="partner.commercial_partner_id"
+                 t-options='{"widget": "contact", "fields": ["address", "vat"], "no_marker": True}'/>
+
+            <t t-if="report_type == 'receivable' and partner.property_payment_term_id">
+                <div>Payment Terms:
+                    <span t-field="partner.property_payment_term_id"/>
+                </div>
+                <div>Credit:
+                    <span t-field="partner.credit"
+                          t-options='{"widget": "monetary", "display_currency": partner.currency_id}'/>
+                </div>
+                <t t-if="partner.use_partner_credit_limit">
+                    <div>Credit Limit:
+                        <span t-field="partner.credit_limit"
+                              t-options='{"widget": "monetary", "display_currency": partner.currency_id}'/>
+                    </div>
+                </t>
+            </t>
+            <t t-elif="report_type == 'payable' and partner.property_supplier_payment_term_id">
+                <div>Payment Terms:
+                    <span t-field="partner.property_supplier_payment_term_id"/>
+                </div>
+                <div>Debit:
+                    <span t-field="partner.debit"
+                          t-options='{"widget": "monetary", "display_currency": partner.currency_id}'/>
+                </div>
+                <t t-if="partner.debit_limit > 0">
+                    <div>Debit Limit:
+                        <span t-field="partner.debit_limit"
+                              t-options='{"widget": "monetary", "display_currency": partner.currency_id}'/>
+                    </div>
+                </t>
+            </t>
+
+
+            <!--            <t t-set="partner_line" t-value="lines and next((l for l in lines if report._get_model_info_from_id(l['id']) == ('res.partner', partner.id)), None)"/>-->
+            <!--            <t t-if="partner_line">-->
+            <!--                <t t-set="total_col" t-value="partner_line['columns'][-1]"/>-->
+            <!--                <div>Total Amount: <span t-out="total_col['name']"/></div>-->
+            <!--            </t>-->
+        </div>
+    </template>
+
+    <template id="report_aged_partner_document_inherit"
+              inherit_id="account_reports.pdf_export_filters">
+        <xpath expr="//t[@t-if=&quot;options.get('partner_ids') != None&quot;]"
+               position="replace">
+            <t t-if="options.get('partner_ids')">
+                <div class="row">
+                    <div class="col-3">Partners:</div>
+                    <div class="col-9">
+                        <t t-set="partners"
+                           t-value="env['res.partner'].browse(options['partner_ids'])"/>
+                        <t t-set="report_type"
+                           t-value="report.filter_account_type"/>
+                        <t t-foreach="partners" t-as="partner">
+                            <t t-call="aged_partner_currency.aged_partner_info"/>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>
